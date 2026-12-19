@@ -203,6 +203,14 @@ export default async (req) => {
             send({ type: 'delta', text: ev.delta.text });
           }
         }
+        // TEMPORARY (remove after checking): which service answered, and which model.
+        // Logs the address host and the reply's model name only — nothing secret.
+        try {
+          const final = await msgStream.finalMessage();
+          console.log('ANSWERED BY:', final.model, 'via', new URL(client.baseURL).host);
+        } catch (e) {
+          console.log('ANSWERED BY check failed:', e?.message);
+        }
         send({ type: 'done' });
       } catch (err) {
         send({ type: 'error', message: err?.message || 'generation failed' });
