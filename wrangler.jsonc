@@ -11,7 +11,7 @@
     "@xenova/transformers": "./worker/shims/transformers.mjs",
     "@netlify/blobs": "./worker/shims/blobs.mjs"
   },
-  "kv_namespaces": [{ "binding": "METER" }],
+  "kv_namespaces": [{ "binding": "METER", "id": "73a47c8139b447a4b5bcb4f144bee1bf" }],
   "limits": { "cpu_ms": 30000 },
   "observability": { "enabled": true }
 }
