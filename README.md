@@ -119,3 +119,12 @@ chunk sizes, and the `markers` regexes for parsing structural references.
 *The Anatomy of Melancholy* by Robert Burton (1621) — in the **public domain**.
 The text and footnotes are sourced from a public-domain digital edition; all
 distributed copies here are the underlying public-domain work only.
+
+## Cloudflare
+
+The site also runs on a Cloudflare Worker (`wrangler.jsonc`, `worker/`). The
+Netlify chat function runs there unchanged; two Netlify-only pieces are swapped:
+the meaning-matching model runs in `lib/minilm/engine.mjs` (the same MiniLM
+model, converted by `scripts/convert-minilm.mjs` into `data/minilm.json` +
+`public/model/minilm.bin`), and the question counter uses Workers KV.
+Needs the Workers Paid plan. Secret: `ANTHROPIC_API_KEY`.

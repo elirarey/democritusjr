@@ -9,3 +9,5 @@ node_modules/
 
 # netlify dev edge-runtime byproduct
 deno.lock
+.wrangler
+.dev.vars
